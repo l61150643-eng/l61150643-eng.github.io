@@ -44,7 +44,7 @@
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/l61150643-eng/image-bed1@master/clash/202612011246580.png">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/l61150643-eng/image-bed1@master/clash/202612011247754.png">
 <meta property="article:published_time" content="2026-12-01T07:10:33.000Z">
-<meta property="article:modified_time" content="2026-12-01T07:23:33.385Z">
+<meta property="article:modified_time" content="2026-12-02T03:18:15.353Z">
 <meta property="article:author" content="Lotus">
 <meta property="article:tag" content="Mathematics, English Study, Coding, Computer Science, Personal Growth">
 <meta name="twitter:card" content="summary_large_image">
@@ -304,8 +304,7 @@
 
 
 <h1 id="Kubernetes-k8s"><a href="#Kubernetes-k8s" class="headerlink" title="Kubernetes|k8s"></a>Kubernetes|k8s</h1><p>参考学习视频是 <a target="_blank" rel="noopener" href="https://geekhour.net/">GeekHour</a> 的 <a target="_blank" rel="noopener" href="https://youtu.be/SL83f7Nzxr0">Kubernetes一小时轻松入门</a> </p>
-<p>参考文章有</p>
-<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs awk">https:<span class="hljs-regexp">//</span>www.yuque.com<span class="hljs-regexp">/xiaoguai-pbjfj/</span>cxxcrs/ocefqltbmbgl5eqg?singleDoc<span class="hljs-comment">#qnI4N</span><br>会议记录<br>https:<span class="hljs-regexp">//</span>feishu.doubao.com<span class="hljs-regexp">/docx/</span>WFHzdMvSPoJHIlxwBU5ctDHVntd<br></code></pre></td></tr></table></figure>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs awk">参考文章有<br>https:<span class="hljs-regexp">//</span>www.yuque.com<span class="hljs-regexp">/xiaoguai-pbjfj/</span>cxxcrs/ocefqltbmbgl5eqg?singleDoc<span class="hljs-comment">#qnI4N</span><br>会议记录<br>https:<span class="hljs-regexp">//</span>feishu.doubao.com<span class="hljs-regexp">/docx/</span>WFHzdMvSPoJHIlxwBU5ctDHVntd<br></code></pre></td></tr></table></figure>
 
 
 
@@ -324,8 +323,8 @@
 <li>高可用性<br>  系统可以在长时间内持续正常地运行。k8s提供了很多高可用的特性，比如自动重启、自动重建、自动修复等</li>
 <li>可扩展性<br>  系统可以根据负载的变化来动态地扩展或者缩减系统的资源，从而来提高系统的性能和资源的利用率</li>
 </ul>
-<h2 id="Kubernetes组件"><a href="#Kubernetes组件" class="headerlink" title="Kubernetes组件"></a>Kubernetes组件</h2><p>  下面就从一个最简单的例子开始，通过架构逐渐升级和演进的。 过程来一步步引入 Kubernetes 中的各种资源对象，这样不但可以理解它们是为了解决什么问题而存在的，还可以理解它们之间是如何协同工作的。这样大家就可以根据需求来选择使用哪些资源对象，以及如何使用这些资源对象来解决自己的问题了。</p>
-<h3 id="Node"><a href="#Node" class="headerlink" title="Node"></a>Node</h3><p>Node：节点：一个物理机或者一台虚拟机，在这个节点上我们可以运行一个或者多个Pod</p>
+<h2 id="Kubernetes组件"><a href="#Kubernetes组件" class="headerlink" title="Kubernetes组件"></a>Kubernetes组件</h2><p>  下面就从一个最简单的例子开始，通过架构逐渐升级和演进的过程来一步步引入 Kubernetes 中的各种资源对象，这样不但可以理解它们是为了解决什么问题而存在的，还可以理解它们之间是如何协同工作的。大家可以根据需求来选择使用哪些资源对象，以及如何使用这些资源对象来解决自己的问题了。</p>
+<h3 id="Node"><a href="#Node" class="headerlink" title="Node"></a>Node</h3><p>Node：节点，一个物理机或者一台虚拟机，在这个节点上我们可以运行一个或者多个Pod</p>
 <h3 id="Pod"><a href="#Pod" class="headerlink" title="Pod"></a>Pod</h3><p>Pod是Kubernetes的最小调度单元，一个Pod就是一个或者多个应用容器的组合，它创建了一个容器的运行环境。在这个环境在这个环境中容器可以共享一些资源，比如网络、存储和运行时的一些配置等等。</p>
 <p>假设我们系统包括一个应用程序和一个数据库，就可以将应用程序和数据库分别放到两个不同的 Pod 中，一般情况下一个 Pod 中只运行一个容器，这样可以更好地实现应用程序的解耦和扩展。</p>
 <blockquote>
