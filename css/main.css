@@ -862,27 +862,27 @@ i.iconfont {
     --color-mode: "dark";
   }
   :root:not([data-user-color-scheme]) {
-    --body-bg-color: #181c27;
-    --board-bg-color: #252d38;
-    --text-color: #c4c6c9;
+    --body-bg-color: #151c28;
+    --board-bg-color: #202b3a;
+    --text-color: #d0d8e2;
     --sec-text-color: #a7a9ad;
-    --post-text-color: #c4c6c9;
-    --post-heading-color: #c4c6c9;
-    --post-link-color: #1589e9;
-    --link-hover-color: #30a9de;
-    --link-hover-bg-color: #364151;
-    --line-color: #435266;
-    --navbar-bg-color: #1f3144;
-    --navbar-text-color: #d0d0d0;
-    --subtitle-color: #d0d0d0;
-    --scrollbar-color: #687582;
-    --scrollbar-hover-color: #9da8b3;
+    --post-text-color: #cbd5e1;
+    --post-heading-color: #e5edf6;
+    --post-link-color: #72b7ed;
+    --link-hover-color: #8bcaff;
+    --link-hover-bg-color: #2b3a4e;
+    --line-color: #354458;
+    --navbar-bg-color: #192535;
+    --navbar-text-color: #dce5ef;
+    --subtitle-color: #e2eaf3;
+    --scrollbar-color: #52647a;
+    --scrollbar-hover-color: #71869e;
     --button-bg-color: transparent;
-    --button-hover-bg-color: #46647e;
-    --highlight-bg-color: #303030;
+    --button-hover-bg-color: #344960;
+    --highlight-bg-color: #0d1117;
     --inlinecode-bg-color: rgba(99,110,123,0.4);
-    --fold-title-color: #c4c6c9;
-    --fold-border-color: #435266;
+    --fold-title-color: #d0d8e2;
+    --fold-border-color: #354458;
   }
   :root:not([data-user-color-scheme]) img {
     -webkit-filter: brightness(0.9);
@@ -900,27 +900,27 @@ i.iconfont {
 }
 @media not print {
   [data-user-color-scheme="dark"] {
-    --body-bg-color: #181c27;
-    --board-bg-color: #252d38;
-    --text-color: #c4c6c9;
+    --body-bg-color: #151c28;
+    --board-bg-color: #202b3a;
+    --text-color: #d0d8e2;
     --sec-text-color: #a7a9ad;
-    --post-text-color: #c4c6c9;
-    --post-heading-color: #c4c6c9;
-    --post-link-color: #1589e9;
-    --link-hover-color: #30a9de;
-    --link-hover-bg-color: #364151;
-    --line-color: #435266;
-    --navbar-bg-color: #1f3144;
-    --navbar-text-color: #d0d0d0;
-    --subtitle-color: #d0d0d0;
-    --scrollbar-color: #687582;
-    --scrollbar-hover-color: #9da8b3;
+    --post-text-color: #cbd5e1;
+    --post-heading-color: #e5edf6;
+    --post-link-color: #72b7ed;
+    --link-hover-color: #8bcaff;
+    --link-hover-bg-color: #2b3a4e;
+    --line-color: #354458;
+    --navbar-bg-color: #192535;
+    --navbar-text-color: #dce5ef;
+    --subtitle-color: #e2eaf3;
+    --scrollbar-color: #52647a;
+    --scrollbar-hover-color: #71869e;
     --button-bg-color: transparent;
-    --button-hover-bg-color: #46647e;
-    --highlight-bg-color: #303030;
+    --button-hover-bg-color: #344960;
+    --highlight-bg-color: #0d1117;
     --inlinecode-bg-color: rgba(99,110,123,0.4);
-    --fold-title-color: #c4c6c9;
-    --fold-border-color: #435266;
+    --fold-title-color: #d0d8e2;
+    --fold-border-color: #354458;
   }
   [data-user-color-scheme="dark"] img {
     -webkit-filter: brightness(0.9);
