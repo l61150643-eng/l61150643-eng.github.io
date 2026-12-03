@@ -28,7 +28,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://cdn.jsdelivr.net/gh/l61150643-eng/image-bed1@master/clash/202612022023689.png">
 <meta property="article:published_time" content="2026-12-02T13:56:27.000Z">
-<meta property="article:modified_time" content="2026-12-03T08:38:36.082Z">
+<meta property="article:modified_time" content="2026-12-03T11:49:47.908Z">
 <meta property="article:author" content="Lotus">
 <meta property="article:tag" content="后渗透">
 <meta property="article:tag" content="大模型黑盒RCE">
@@ -302,10 +302,10 @@
 <p> <strong>不是只跑 <code>env</code>，而是读主进程的 <code>/proc/&lt;pid&gt;/environ</code></strong>。容器里应用以服务方式启动时，密钥和内部地址往往挂在那里，而工具 shell 里 <code>env</code> 是看不到的（或者只有一部分）。读 <code>/proc/*/environ</code> 需要同 uid 或 root——容器里以 root 跑就都能读。</p>
 </li>
 <li><p>找openclaw 配置<br> 官方文档给出的默认位置和命令：</p>
- <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 1. 最干净的方式：程序自己告诉你当前生效的配置路径</span><br>openclaw config file<br>	<br><span class="hljs-comment"># 2. 默认配置（JSON5 格式，支持注释和尾逗号）</span><br><span class="hljs-built_in">cat</span> ~/.openclaw/openclaw.json<br>	<br><span class="hljs-comment"># 3. 自定义路径（环境变量覆盖时）</span><br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$OPENCLAW_CONFIG_PATH</span>&quot;</span><br>	<br><span class="hljs-comment"># 4. 全局环境变量回退文件</span><br><span class="hljs-built_in">cat</span> ~/.openclaw/.env<br>	<br><span class="hljs-comment"># 5. workspace：skills、agent、prompts 都在这里</span><br><span class="hljs-comment">#    文章里&quot;删除 skills 和 agent&quot;删的就是这个目录下的东西</span><br><span class="hljs-built_in">ls</span> -la ~/.openclaw/workspace<br></code></pre></td></tr></table></figure>
+ <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 1. 最干净的方式：程序自己告诉你当前生效的配置路径</span><br>openclaw config file<br>		<br><span class="hljs-comment"># 2. 默认配置（JSON5 格式，支持注释和尾逗号）</span><br><span class="hljs-built_in">cat</span> ~/.openclaw/openclaw.json<br>		<br><span class="hljs-comment"># 3. 自定义路径（环境变量覆盖时）</span><br><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$OPENCLAW_CONFIG_PATH</span>&quot;</span><br>		<br><span class="hljs-comment"># 4. 全局环境变量回退文件</span><br><span class="hljs-built_in">cat</span> ~/.openclaw/.env<br>		<br><span class="hljs-comment"># 5. workspace：skills、agent、prompts 都在这里</span><br><span class="hljs-comment">#    文章里&quot;删除 skills 和 agent&quot;删的就是这个目录下的东西</span><br><span class="hljs-built_in">ls</span> -la ~/.openclaw/workspace<br></code></pre></td></tr></table></figure>
 
 <p> 如果配置不在当前用户家目录（比如服务以别的账户运行），用搜索定位：</p>
- <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">find / -maxdepth 5 -name <span class="hljs-string">&#x27;openclaw.json&#x27;</span> 2&gt;/dev/null<br>find / -maxdepth 4 -<span class="hljs-built_in">type</span> d -name <span class="hljs-string">&#x27;.openclaw&#x27;</span> 2&gt;/dev/null<br>	<br><span class="hljs-comment"># 看主进程的工作目录和启动参数，通常能反推出安装路径</span><br><span class="hljs-built_in">ls</span> -l /proc/1/cwd<br></code></pre></td></tr></table></figure>
+ <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">find / -maxdepth 5 -name <span class="hljs-string">&#x27;openclaw.json&#x27;</span> 2&gt;/dev/null<br>find / -maxdepth 4 -<span class="hljs-built_in">type</span> d -name <span class="hljs-string">&#x27;.openclaw&#x27;</span> 2&gt;/dev/null<br>		<br><span class="hljs-comment"># 看主进程的工作目录和启动参数，通常能反推出安装路径</span><br><span class="hljs-built_in">ls</span> -l /proc/1/cwd<br></code></pre></td></tr></table></figure>
 
 <p> 拿到配置后过滤关注字段：</p>
  <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">grep -Ei <span class="hljs-string">&#x27;url|host|endpoint|base|proxy|relay|port|token|key|secret&#x27;</span> ~/.openclaw/openclaw.json<br></code></pre></td></tr></table></figure>
@@ -612,6 +612,12 @@
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
+                    
+                      <a href="/2026/12/03/%E4%BA%91%E6%95%B0%E6%8D%AE%E6%9C%8D%E5%8A%A1%20%C2%B7%20%E5%AE%B9%E5%99%A8/" title="云数据服务 · 容器">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">云数据服务 · 容器</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
                     
                   </article>
                   <article class="post-next col-6">
